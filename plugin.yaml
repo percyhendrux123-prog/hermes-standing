@@ -65,3 +65,19 @@ config_schema:
     type: int
     default: 10
     description: "HTTP/command check timeout in seconds (1-20). HTTP bodies and command stdout searched up to 2 MiB."
+  inject_guidance:
+    type: bool
+    default: true
+    description: "Add Standing's proof guidance to each model call. False registers no pre_llm_call context; the completion proof still applies."
+  guidance:
+    type: str
+    default: ""
+    description: "Replacement guidance text (at most 2000 characters); empty keeps the built-in text."
+  approval_message:
+    type: str
+    default: ""
+    description: "Replacement approval request text; may use {actor} and {level}. Empty keeps the built-in text."
+  gated_profiles:
+    type: list
+    default: []
+    description: "Profiles the action gates apply to; empty applies them to every profile. The completion proof check is unaffected."

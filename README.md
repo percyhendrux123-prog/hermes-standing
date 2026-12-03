@@ -115,6 +115,10 @@ plugins:
 | `exempt_profiles` | `[]` | Exact profile names exempt only from the completion proof check |
 | `command_allowlist` | `[]` | Exact complete argv lists or command strings, not executable/prefix permissions |
 | `proof_timeout` | `10` | HTTP/socket and command timeout seconds, 1-20 |
+| `inject_guidance` | `true` | Add the proof guidance to each model call; false adds none (the completion proof still applies) |
+| `guidance` | empty | Replacement guidance text, at most 2000 characters; empty keeps the built-in text |
+| `approval_message` | empty | Replacement approval request text; may use `{actor}` and `{level}`; empty keeps the built-in text |
+| `gated_profiles` | `[]` | Profiles the action gates apply to; empty applies them to every profile. The completion proof is unaffected |
 
 Allowed category names are `read`, `local_write`, `shell`, `send`, `spend`, `spin`, `scrub`, `write`, and `unknown`. `write` includes non-local/shared mutations, so adding it to a level deliberately broadens that level. `*` is accepted only for L3, which always bypasses Standing's action gate. Leave the defaults unless you intend to change this policy. An explicitly configured old L2 list is preserved: update it or omit that level to use the new defaults, then reload/restart.
 

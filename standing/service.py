@@ -116,14 +116,20 @@ class Standing:
                 with self.lock:
                     passed = bool(session and task and target_task == task and (who, session, task) in self.receipts)
                 return None if passed else {'action': 'block', 'message': MISSING}
+            if self.settings.gated_profiles and actor not in self.settings.gated_profiles:
+                return None  # Action gates apply only to the listed profiles; the completion proof above still applies.
             actor_state = self.ledger().actor(actor)
             categories = classify(tool_name, args)
             local = tool_name in {'write_file', 'patch', 'apply_patch'} and local_write(
                 args, self.settings.workspace, self.cwd())
             if needs_approval(actor_state['level'], categories, local, self.settings.levels):
-                return {'action': 'approve', 'message':
-                        f"Standing: {actor} is at L{actor_state['level']}. This action needs the owner’s approval. "
-                        'Other Hermes safety gates still apply.'}
+                level_name = 'L' + str(actor_state['level'])
+                if self.settings.approval_message:
+                    message = self.settings.approval_message.format(actor=actor, level=level_name)
+                else:
+                    message = (f"Standing: {actor} is at {level_name}. This action needs the owner’s approval. "
+                               'Other Hermes safety gates still apply.')
+                return {'action': 'approve', 'message': message}
         except Exception as exc:
             logger.warning('Standing could not check a tool call (%s).', type(exc).__name__)
             if protected:

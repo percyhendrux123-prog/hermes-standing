@@ -107,7 +107,9 @@ def register(ctx):
     ctx.register_tool(name='standing_proof', toolset='standing', schema=SCHEMA, handler=service.prove)
     ctx.register_hook('pre_tool_call', service.before)
     ctx.register_hook('post_tool_call', service.after)
-    ctx.register_hook('pre_llm_call', lambda **kwargs: {'context': GUIDANCE})
+    if settings.inject_guidance:
+        guidance = settings.guidance or GUIDANCE
+        ctx.register_hook('pre_llm_call', lambda **kwargs: {'context': guidance})
     ctx.register_hook('on_session_finalize', service.finalize)
     ctx.register_hook('on_session_reset', service.finalize)
     ctx.register_command('standing', service.command,
