@@ -2,11 +2,14 @@
 
 > **Part of the seat**, a collection of Hermes plugins that work together: watch, decide, act, prove, hand off. This one covers **prove**: a task is done when a check passes. [See the whole collection](https://github.com/percyhendrux123-prog#the-seat-a-collection-of-hermes-plugins).
 
-**Earned trust for Hermes workers.** A worker's record changes what needs your approval. A task cannot be marked done just because the worker says it is: Standing first needs a check it ran itself.
+**Earned trust for Hermes workers.**
+
+- **What it does:** keeps a local record of each worker's passing and failing checks, and uses that record to decide which actions still need your approval.
+- **Why it matters:** a task can't be marked done just because the worker says it is. Standing first needs a check it ran itself.
+- **Install:** `hermes plugins install hermes-standing` (official Hermes plugin catalog; Hermes >=0.22.5, Python 3.10+).
+- **Tests:** 605 pass with `pytest -q` (checked 2026-12-03 on Python 3.12).
 
 Version 0.1.3. MIT. Requires Hermes >=0.22.5, plugin API 1. See [CHANGELOG.md](CHANGELOG.md), [SPEC.md](SPEC.md) and [SPEC-NOTES.md](SPEC-NOTES.md).
-
-Requires Python 3.10+ (Hermes's own runtime).
 
 ## Why
 
