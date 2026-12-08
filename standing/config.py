@@ -36,6 +36,10 @@ class Settings:
     exempt_profiles: list = field(default_factory=list)
     command_allowlist: list = field(default_factory=list)
     proof_timeout: int = 10
+    inject_guidance: bool = True
+    guidance: str = ''
+    approval_message: str = ''
+    gated_profiles: list = field(default_factory=list)
 
     @classmethod
     def parse(cls, config):
@@ -63,7 +67,19 @@ class Settings:
                     raise ValueError('HTTP proof targets must be a list of owner-selected URL prefixes.')
                 for target in value:
                     proof_url(target)
-            elif key in {'require_proof_on_complete', 'card_line'}:
+            elif key in {'guidance', 'approval_message'}:
+                if not isinstance(value, str) or len(value) > 2000:
+                    raise ValueError(key + ' must be text of at most 2000 characters, or empty for the default.')
+                if key == 'approval_message' and value:
+                    try:
+                        value.format(actor='worker', level='L1')
+                    except (KeyError, IndexError, ValueError):
+                        raise ValueError('approval_message may use only {actor} and {level}.')
+            elif key == 'gated_profiles':
+                if not isinstance(value, list):
+                    raise ValueError('Gated profiles must be a list of profile names.')
+                value = [profile(x) for x in value]
+            elif key in {'require_proof_on_complete', 'card_line', 'inject_guidance'}:
                 if type(value) is not bool:
                     raise ValueError(key + ' must be true or false.')
             elif key == 'exempt_profiles':

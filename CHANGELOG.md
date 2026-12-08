@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- New settings so an owner can fit Standing's words to their own product: `inject_guidance` (false adds no per-call guidance; the completion proof still applies), `guidance` (replacement guidance text), `approval_message` (replacement approval text with `{actor}` and `{level}`), and `gated_profiles` (the profiles the action gates apply to; empty keeps every profile). Defaults are unchanged.
+
 ## Claude Code plugin 0.1.0
 
 - New: `claude-plugin/standing` (`axiom-standing`), Standing as a Claude Code mod. Level gate on tool calls (asks, never allows), proof-before-done on `TaskUpdate`, `standing_proof`, the `/standing` record, and an owner-keystroke-only `/standing set`. Root `.claude-plugin/marketplace.json` for `claude plugin marketplace add`. The Hermes plugin is unchanged.
