@@ -153,7 +153,7 @@ Loads the real hooks module and fires events through it with Claude Code's test 
 
 I designed it, set the rules for what it may do and record, and tested it on my own system. AI agents wrote the code under my spec and review. I read JavaScript; I don't claim to write it by hand.
 
-Percy Keith, Deploy Axiom. MIT license.
+Deploy Axiom. MIT license.
 
 ## Grok Build (Terminal UI)
 
